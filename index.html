@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Clima Vibes: el clima de cualquier ciudad en tiempo real, con colores que cambian según el cielo.">
+  <title>Clima Vibes · El clima con colores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-cielo="despejado">
+  <main class="app">
+    <h1 class="marca">clima<span>vibes</span></h1>
+    <form class="buscador" id="buscador" role="search">
+      <label for="ciudad" class="oculto">Ciudad</label>
+      <input id="ciudad" type="search" placeholder="Buscá una ciudad…" autocomplete="off" required>
+      <button type="submit">Buscar</button>
+    </form>
+    <div class="rapidas" id="rapidas" aria-label="Ciudades rápidas">
+      <button>Buenos Aires</button><button>Ciudad de México</button><button>Madrid</button><button>Bogotá</button><button>Tokio</button>
+    </div>
+
+    <section class="actual" aria-live="polite">
+      <p class="lugar" id="lugar">Cargando…</p>
+      <div class="temp-fila">
+        <span class="icono" id="icono" aria-hidden="true">☀️</span>
+        <span class="temp" id="temp">--°</span>
+      </div>
+      <p class="estado" id="estado"></p>
+      <ul class="detalles">
+        <li>Humedad <strong id="humedad">--</strong></li>
+        <li>Viento <strong id="viento">--</strong></li>
+        <li>Sensación <strong id="sensacion">--</strong></li>
+      </ul>
+      <p class="aviso" id="aviso"></p>
+    </section>
+
+    <section class="semana">
+      <h2>Próximos 7 días</h2>
+      <ol class="dias" id="dias"></ol>
+    </section>
+  </main>
+  <footer class="pie">Datos: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (API gratuita, sin clave) · Proyecto de práctica con fetch y async/await</footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

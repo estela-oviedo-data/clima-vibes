@@ -1,0 +1,58 @@
+/* =========================================================
+   Clima Vibes — el fondo cambia según el clima (data-cielo)
+   ========================================================= */
+:root { --texto: #ffffff; --vidrio: rgba(255, 255, 255, .18); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Lexend", system-ui, sans-serif; color: var(--texto); min-height: 100vh; line-height: 1.5;
+  background: var(--fondo); transition: background 1s;
+}
+/* Cada tipo de cielo tiene su propio degradado */
+body[data-cielo="despejado"] { --fondo: linear-gradient(160deg, #FF9A3C 0%, #FF4E8A 55%, #8E3CFF 100%); }
+body[data-cielo="nublado"]   { --fondo: linear-gradient(160deg, #7F8CFF 0%, #5A6BB8 50%, #3B3F7A 100%); }
+body[data-cielo="lluvia"]    { --fondo: linear-gradient(160deg, #00C2FF 0%, #2463EB 55%, #1B1F6B 100%); }
+body[data-cielo="nieve"]     { --fondo: linear-gradient(160deg, #B5F3FF 0%, #7DB9FF 55%, #6A5BFF 100%); }
+body[data-cielo="tormenta"]  { --fondo: linear-gradient(160deg, #6B00B8 0%, #2A0A5E 60%, #0D0626 100%); }
+body[data-cielo="noche"]     { --fondo: linear-gradient(160deg, #1A2A6C 0%, #3D1A78 55%, #0F0C29 100%); }
+
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.app { max-width: 900px; margin: 0 auto; padding: 2.5rem 5vw; }
+
+.marca { font-weight: 800; font-size: 1.6rem; letter-spacing: -.03em; margin-bottom: 1.2rem; }
+.marca span { font-weight: 300; }
+.buscador { display: flex; gap: .6rem; }
+.buscador input { flex: 1; min-width: 0; font: inherit; font-size: 1.1rem; padding: .9rem 1.3rem; border-radius: 999px; border: 0; background: var(--vidrio); color: var(--texto); backdrop-filter: blur(8px); }
+.buscador input::placeholder { color: rgba(255,255,255,.8); }
+.buscador button, .rapidas button { font: inherit; cursor: pointer; border: 0; border-radius: 999px; }
+.buscador button { background: #fff; color: #2A0A5E; font-weight: 800; padding: 0 1.5rem; }
+.rapidas { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.rapidas button { background: transparent; border: 1px solid rgba(255,255,255,.6); color: var(--texto); padding: .35rem .9rem; font-size: .9rem; }
+.rapidas button:hover { background: var(--vidrio); }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.actual { margin: 3rem 0; }
+.lugar { font-size: 1.3rem; font-weight: 500; }
+.temp-fila { display: flex; align-items: center; gap: 1rem; }
+.icono { font-size: clamp(4rem, 12vw, 7rem); animation: flotar 4s ease-in-out infinite; }
+@keyframes flotar { 50% { transform: translateY(-10px); } }
+.temp { font-size: clamp(6rem, 22vw, 12rem); font-weight: 800; line-height: 1; letter-spacing: -.05em; }
+.estado { font-size: 1.5rem; font-weight: 300; }
+.detalles { list-style: none; display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+.detalles li { background: var(--vidrio); padding: .8rem 1.2rem; border-radius: 18px; backdrop-filter: blur(8px); font-weight: 300; }
+.detalles strong { display: block; font-size: 1.3rem; font-weight: 800; }
+.aviso { margin-top: 1rem; font-size: .95rem; min-height: 1.4em; }
+
+.semana h2 { font-weight: 800; font-size: 1.6rem; margin-bottom: 1rem; }
+.dias { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: .6rem; }
+.dias li { background: var(--vidrio); border-radius: 20px; padding: 1rem .4rem; text-align: center; backdrop-filter: blur(8px); }
+.dias .d-icono { font-size: 1.8rem; display: block; margin: .3rem 0; }
+.dias .max { font-weight: 800; }
+.dias .min { opacity: .75; }
+
+.pie { text-align: center; padding: 2rem; font-size: .85rem; }
+.pie a { color: #fff; }
+
+@media (max-width: 640px) {
+  .dias { grid-template-columns: repeat(4, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
