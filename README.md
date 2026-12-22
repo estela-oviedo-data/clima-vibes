@@ -4,7 +4,7 @@
 
 App del clima que consume la API gratuita de Open-Meteo. El fondo cambia de color según el cielo: despejado, nublado, lluvia, nieve, tormenta o noche.
 
-**🔗 Demo en vivo:** https://rumenco1221.github.io/clima-vibes/
+**🔗 Demo en vivo:** https://estela-oviedo-data.github.io/clima-vibes/
 
 ![Captura de Clima Vibes en escritorio](images/captura-escritorio.png)
 
@@ -56,7 +56,7 @@ clima-vibes/
 
 ## ▶️ Cómo verlo
 
-1. Descargá o cloná el repositorio: `git clone https://github.com/Rumenco1221/clima-vibes.git`
+1. Descargá o cloná el repositorio: `git clone https://github.com/estela-oviedo-data/clima-vibes.git`
 2. Abrí `index.html` con doble clic, o usá la extensión **Live Server** de VS Code.
 
 ## ✅ Pruebas
@@ -78,7 +78,7 @@ Verifica SEO básico, semántica, accesibilidad de imágenes y que existan los a
 ## 👩‍💻 Autora
 
 **Estela Oviedo Cortez** — Desarrolladora Full Stack en formación.
-[LinkedIn](https://www.linkedin.com/in/estela-oviedo-cortez-796303228) · [GitHub](https://github.com/Rumenco1221)
+[LinkedIn](https://www.linkedin.com/in/estela-oviedo-cortez-796303228) · [GitHub](https://github.com/estela-oviedo-data)
 
 ## 📄 Licencia
 
